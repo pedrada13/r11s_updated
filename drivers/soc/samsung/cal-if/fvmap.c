@@ -381,9 +381,146 @@ int fvmap_get_raw_voltage_table(unsigned int id)
 	return 0;
 }
 
+static void add_g3d_1450mhz_level(void __iomem *sram_base,
+				  volatile struct fvmap_header *fvmap_header,
+				  struct vclk *vclk, int idx)
+{
+	struct rate_volt_header *fv_table;
+	int j;
+	int num_of_lv;
+
+	/* margin_id 13 = G3D */
+	if (vclk->margin_id != 13)
+		return;
+
+	fv_table = sram_base + fvmap_header[idx].o_ratevolt;
+	num_of_lv = fvmap_header[idx].num_of_lv;
+	if (num_of_lv <= 0 || fv_table->table[0].rate >= 1450000)
+		return;
+
+	for (j = num_of_lv - 1; j >= 0; j--) {
+		fv_table->table[j + 1].rate = fv_table->table[j].rate;
+		fv_table->table[j + 1].volt = fv_table->table[j].volt;
+	}
+
+	fv_table->table[0].rate = 1450000;
+	fv_table->table[0].volt = fv_table->table[1].volt;
+	fvmap_header[idx].num_of_lv = num_of_lv + 1;
+
+	pr_info("G3D OC: added 1450000 kHz @ %d uV (base)\n",
+		fv_table->table[0].volt * STEP_UV);
+}
+
+static void add_cpucl2_3100mhz_level(void __iomem *sram_base,
+				     volatile struct fvmap_header *fvmap_header,
+				     struct vclk *vclk, int idx)
+{
+	struct rate_volt_header *fv_table;
+	int j;
+	int num_of_lv;
+
+	/* margin_id 4 = CPUCL2 (PRIME) */
+	if (vclk->margin_id != 4)
+		return;
+
+	fv_table = sram_base + fvmap_header[idx].o_ratevolt;
+	num_of_lv = fvmap_header[idx].num_of_lv;
+	if (num_of_lv <= 0 || fv_table->table[0].rate >= 3100000)
+		return;
+
+	for (j = num_of_lv - 1; j >= 0; j--) {
+		fv_table->table[j + 1].rate = fv_table->table[j].rate;
+		fv_table->table[j + 1].volt = fv_table->table[j].volt;
+	}
+
+	fv_table->table[0].rate = 3100000;
+	fv_table->table[0].volt = fv_table->table[1].volt;
+	fvmap_header[idx].num_of_lv = num_of_lv + 1;
+
+	pr_info("CPUCL2 OC: added 3100000 kHz @ %d uV (base)\n",
+		fv_table->table[0].volt * STEP_UV);
+}
+
+static void apply_g3d_voltage_mod(void __iomem *sram_base,
+				  volatile struct fvmap_header *fvmap_header,
+				  struct vclk *vclk, int idx)
+{
+	struct rate_volt_header *fv_table;
+	int j;
+
+	/* margin_id 13 = G3D */
+	if (vclk->margin_id != 13)
+		return;
+
+	fv_table = sram_base + fvmap_header[idx].o_ratevolt;
+	for (j = 0; j < fvmap_header[idx].num_of_lv; j++) {
+		int old_volt = fv_table->table[j].volt;
+		int freq = fv_table->table[j].rate;
+
+		if (freq >= 1450000) {
+			fv_table->table[j].volt += 3; /* +18.75 mV */
+			pr_info("G3D LV%d: %d kHz: %d uV -> %d uV (+18750 uV)\n",
+				j, freq, old_volt * STEP_UV,
+				fv_table->table[j].volt * STEP_UV);
+		}
+	}
+}
+
+static void apply_cpucl0_voltage_mod(void __iomem *sram_base,
+				     volatile struct fvmap_header *fvmap_header,
+				     struct vclk *vclk, int idx)
+{
+	struct rate_volt_header *fv_table;
+	int j;
+
+	/* margin_id 2 = CPUCL0 (LITTLE): small undervolt (-2 steps = -12.5 mV) */
+	if (vclk->margin_id != 2)
+		return;
+
+	fv_table = sram_base + fvmap_header[idx].o_ratevolt;
+	for (j = 0; j < fvmap_header[idx].num_of_lv; j++) {
+		int old_volt = fv_table->table[j].volt;
+		int freq = fv_table->table[j].rate;
+
+		if (freq <= 2112000 && old_volt > 2) {
+			fv_table->table[j].volt -= 2; /* -12.5 mV */
+			pr_info("CPUCL0 LV%d: %d kHz: %d uV -> %d uV (-12500 uV)\n",
+				j, freq, old_volt * STEP_UV,
+				fv_table->table[j].volt * STEP_UV);
+		}
+	}
+}
+
+/* CPUCL1 (BIG/MID, margin_id 3) intentionally kept at stock voltage */
+
+static void apply_cpucl2_voltage_mod(void __iomem *sram_base,
+				     volatile struct fvmap_header *fvmap_header,
+				     struct vclk *vclk, int idx)
+{
+	struct rate_volt_header *fv_table;
+	int j;
+
+	/* margin_id 4 = CPUCL2 (PRIME): minimal overvolt at 3.1 GHz (+2 steps = +12.5 mV) */
+	if (vclk->margin_id != 4)
+		return;
+
+	fv_table = sram_base + fvmap_header[idx].o_ratevolt;
+	for (j = 0; j < fvmap_header[idx].num_of_lv; j++) {
+		int old_volt = fv_table->table[j].volt;
+		int freq = fv_table->table[j].rate;
+
+		if (freq >= 3100000) {
+			fv_table->table[j].volt += 2; /* +12.5 mV */
+			pr_info("CPUCL2 LV%d: %d kHz: %d uV -> %d uV (+12500 uV)\n",
+				j, freq, old_volt * STEP_UV,
+				fv_table->table[j].volt * STEP_UV);
+		}
+	}
+}
+
 static void fvmap_copy_from_sram(void __iomem *map_base, void __iomem *sram_base)
 {
-	struct fvmap_header *fvmap_header, *header;
+	volatile struct fvmap_header *fvmap_header, *header;
 	struct rate_volt_header *old, *new;
 	struct clocks *clks;
 	struct pll_header *plls;
@@ -429,6 +566,12 @@ static void fvmap_copy_from_sram(void __iomem *map_base, void __iomem *sram_base
 #endif
 		old = sram_base + fvmap_header[i].o_ratevolt;
 		new = map_base + fvmap_header[i].o_ratevolt;
+
+		add_g3d_1450mhz_level(sram_base, fvmap_header, vclk, i);
+		add_cpucl2_3100mhz_level(sram_base, fvmap_header, vclk, i);
+		apply_g3d_voltage_mod(sram_base, fvmap_header, vclk, i);
+		apply_cpucl0_voltage_mod(sram_base, fvmap_header, vclk, i);
+		apply_cpucl2_voltage_mod(sram_base, fvmap_header, vclk, i);
 
 		margin = init_margin_table[vclk->margin_id];
 		if (margin)
