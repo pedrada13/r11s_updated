@@ -1,0 +1,111 @@
+<?xml version='1.0' encoding='UTF-8'?>
+
+<manifest>
+  <remote name="goog" fetch="https://googleplex-android.googlesource.com/" review="https://googleplex-android.googlesource.com/" />
+
+  <default revision="main" remote="goog" sync-j="32" />
+
+  <superproject name="kernel/superproject" remote="goog" revision="main-kernel-build-tools" />
+
+  <project path="prebuilts/kernel-build-tools" name="kernel/prebuilts/build-tools" clone-depth="1" revision="b6d7f437a6788bf8403c3c21695323cd059bff38" />
+
+  <project path="build/blueprint" name="platform/build/blueprint" revision="aa5aefb7d44d6f36e42831d2629d01b4a1a49718" />
+
+  <project path="build/make" name="platform/build" groups="pdk" revision="adeda19e5a9e6c342607a9df54505548b2ca4d8b">
+    <linkfile dest="build/tools" src="tools" />
+</project>
+
+  <project path="build/soong" name="platform/build/soong" revision="473324076e43c65ee6e420d34e4c5fe6df553096">
+    <linkfile dest="Android.bp" src="root.bp" />
+
+    <linkfile dest="bootstrap.bash" src="bootstrap.bash" />
+</project>
+
+  <project path="external/golang-protobuf" name="platform/external/golang-protobuf" revision="282db5715b558c760bb19ce09e60907736e10625" />
+
+  <project path="external/pogreb" name="platform/external/pogreb" revision="ec11c774bcf318c7f097c9824fedf38ededc8732" />
+
+  <project path="prebuilts/siso" name="platform/prebuilts/siso" groups="pdk" clone-depth="1" revision="1af9348ea05b1dd054ccd03f4ae85f72b24b6405" />
+
+  <project path="prebuilts/clang/host/linux-x86" name="platform/prebuilts/clang/host/linux-x86" groups="linux" clone-depth="1" revision="bccc1536dca0d70aa0f0a8d944f88baf6cc8c808" />
+
+  <project path="prebuilts/build-tools" name="platform/prebuilts/build-tools" clone-depth="1" revision="b1568156f0e368a17039ecd00b74b591e2d582f5" />
+
+  <project path="prebuilts/go/linux-x86" name="platform/prebuilts/go/linux-x86" groups="linux" clone-depth="1" revision="70dbf08d764aab9b9d4dbc9f1799aa51aa09bee1" />
+
+  <project path="bionic" name="platform/bionic" revision="146670e46f8b00d84597ab027f80b38857322206" />
+
+  <project path="external/abseil-cpp" name="platform/external/abseil-cpp" revision="8f9f35a5cf45a1b227771e10e1b22f22f21c1644" />
+
+  <project path="external/boringssl" name="platform/external/boringssl" revision="e0d36b16939429130251817b50ca7279f0d57783" />
+
+  <project path="external/dtc" name="platform/external/dtc" revision="caec72f51c9ba7899bc78f00658bd81abf81b95f" />
+
+  <project path="external/e2fsprogs" name="platform/external/e2fsprogs" revision="cc11f751f7dd971e7e99153a14b8fc7483575fb0" />
+
+  <project path="external/elfutils" name="platform/external/elfutils" revision="218eafaa996ca0283f2cda57f61eb5d421b16067" />
+
+  <project path="external/erofs-utils" name="platform/external/erofs-utils" revision="97d737fe6ab0c0343aa619e55db860812439aea5" />
+
+  <project path="external/fec" name="platform/external/fec" revision="fd0be6d72792c552973c5932cacf5ce0a67b7d65" />
+
+  <project path="external/fmtlib" name="platform/external/fmtlib" revision="a45009dc38709cb43aa9290541a25175a02e15dc" />
+
+  <project path="external/go-cmp" name="platform/external/go-cmp" groups="pdk" revision="3d57112088bafa4d7be272a834038c90639b8026" />
+
+  <project path="external/golang-klauspost-compress" name="platform/external/golang-klauspost-compress" revision="3bfef8b941120b97eaf2892df34e5284ad068bb0" />
+
+  <project path="external/icu" name="platform/external/icu" revision="bef235becfd1698d4c6ef002c8731e42940bcabb" />
+
+  <project path="external/jemalloc_new" name="platform/external/jemalloc_new" revision="175fcccf028cbc56bc0e28fc8eb7db4d0d7cdc46" />
+
+  <project path="external/libxml2" name="platform/external/libxml2" revision="e7a7d08e3284466b22661f649352d6361d322f4a" />
+
+  <project path="external/lz4" name="platform/external/lz4" revision="c8e18418c9910e26f380808d6231a9b9fac35072" />
+
+  <project path="external/musl" name="platform/external/musl" revision="08cb35c5ed287871ad751982349cbbafa37d134e" />
+
+  <project path="external/obstack" name="platform/external/obstack" revision="8284b30f5f0babefa243b60db27c761584a04044" />
+
+  <project path="external/pcre" name="platform/external/pcre" revision="2b998fa8f94b8746b4bfc529aaa0036ceb2a77fb" />
+
+  <project path="external/protobuf" name="platform/external/protobuf" revision="700d468447bf2ec88a55f48f98a35a075abb5a20" />
+
+  <project path="external/python/cpython3" name="platform/external/python/cpython3" revision="980509c8e29ab4b7e01492e95697debaa4a20bca" />
+
+  <project path="external/python/six" name="platform/external/python/six" revision="c347549829a4b10202d7297aa59691ca3c1f9543" />
+
+  <project path="external/selinux" name="platform/external/selinux" revision="bd3166b8746f50e9042e29460449bf8f39564f20" />
+
+  <project path="external/sqlite" name="platform/external/sqlite" revision="2c79bfa3414a4f02bc30a5c5739a83265e56fd51" />
+
+  <project path="external/starlark-go" name="platform/external/starlark-go" revision="752ce48b6a1df9af075db25b397352fb86d6e7c9" />
+
+  <project path="external/swig" name="platform/external/swig" revision="84d3e7d2b4be6b6a95bf29f15600f6a22ed234a0" />
+
+  <project path="external/zlib" name="platform/external/zlib" revision="e3baae6bf5cb81adca2b4f1d436c245e19f394ec" />
+
+  <project path="external/zstd" name="platform/external/zstd" revision="9bf89edb5a03f81692e452b1723204eb1b8d38f5" />
+
+  <project path="system/core" name="platform/system/core" revision="6389f768d94c090c0436edf5e8ff3b0a3f58ebad" />
+
+  <project path="system/fs/fs_mgr" name="platform/system/fs/fs_mgr" revision="acd4906bb296820f9886c2e11e8182fffadbecca" />
+
+  <project path="system/logging" name="platform/system/logging" revision="8b02953eb3e6caa60941e2246dc15672e6f2969f" />
+
+  <project path="system/extras" name="platform/system/extras" revision="ffc85378a62b615e2695a400584d622e48fab678" />
+
+  <project path="system/libbase" name="platform/system/libbase" revision="7b8b8b4b8f06ec670bdadb258474f26f64284af5" />
+
+  <project path="system/security" name="platform/system/security" revision="369c4c0a3564162023911d729f06b496193faa82" />
+
+  <project path="system/tools/aidl" name="platform/system/tools/aidl" revision="6cd4d6ffecd3803de702c3d08d1ede6a85e0bf92" />
+
+  <project path="external/avb" name="platform/external/avb" revision="03f284ef9f9f0be0951300f3cc43e9797487a2be" />
+
+  <project path="system/tools/mkbootimg" name="platform/system/tools/mkbootimg" revision="abcb4318643e4327a22ff2d4ff2a2015e123fef0" />
+
+  <project path="tools/external_updater" name="platform/tools/external_updater" revision="b707ea42f03ee5ec779be195d23523bd8c90cd92" />
+
+  <project path="tools/libufdt" name="platform/system/libufdt" revision="0852b9d68179f108e9dde365a7ef59fe5b490237" />
+</manifest>

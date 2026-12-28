@@ -1,0 +1,172 @@
+  GEN     Makefile
+make -f ../drivers/crypto/fmp/Makefile fips_clean
+ Clean FIPS module artefacts .... 
+ Clean FIPS module artefacts completed 
+  CALL    ../scripts/atomic/check-atomics.sh
+  CALL    ../scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+../security/samsung/defex_lsm/Makefile:91: [DEFEX] Enable Immutable root v2
+../security/samsung/defex_lsm/Makefile:107: [DEFEX] INTEGRITY_ENABLE
+../security/samsung/defex_lsm/Makefile:122: [DEFEX] Multiple rule file MODE.
+../security/samsung/defex_lsm/Makefile:216: [DEFEX] DEBUG_ENABLE
+../security/samsung/defex_lsm/Makefile:221: [DEFEX] DTM mode is permissive
+../security/samsung/defex_lsm/Makefile:263: [DEFEX] Use old src
+../security/samsung/defex_lsm/Makefile:353: [DEFEX] INTEGRITY_ENABLE
+../security/samsung/defex_lsm/Makefile:388: [DEFEX] Multiple rule file MODE.
+../security/samsung/defex_lsm/Makefile:487: [DEFEX] DEBUG_ENABLE
+../security/samsung/defex_lsm/Makefile:540: aviso: sobrescrevendo os comandos para o alvo 'security/samsung/defex_lsm/cert/pubkey_eng.der'
+../security/samsung/defex_lsm/Makefile:291: aviso: ignorando comandos antigos para o alvo 'security/samsung/defex_lsm/cert/pubkey_eng.der' 
+../security/samsung/defex_lsm/Makefile:561: aviso: sobrescrevendo os comandos para o alvo 'security/samsung/defex_lsm/defex_packed_rules.inc'
+../security/samsung/defex_lsm/Makefile:314: aviso: ignorando comandos antigos para o alvo 'security/samsung/defex_lsm/defex_packed_rules.inc' 
+scripts/Makefile.lib:12: 'hostprogs-y' is deprecated. Please use 'hostprogs' instead
+  CHK     kernel/kheaders_data.tar.xz
+  GEN     kernel/kheaders_data.tar.xz
+ FIPS generate ELF object for drivers/crypto/fmp/fmp.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_test.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_main.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_selftest.c
+ FIPS generate ELF object for drivers/crypto/fmp/hmac-sha256.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_cipher.c
+ FIPS generate ELF object for drivers/crypto/fmp/sha256.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_integrity.c
+../drivers/knox/ngksm/Makefile:19: [NGKSM] CONFIG_NGKSM Enabled
+../drivers/knox/ngksm/Makefile:25: [NGKSM] CONFIG_NGKPAD Enabled
+../drivers/knox/ngksm/Makefile:40: [NGKSM] TARGET_BUILD_VARIANT 
+../drivers/knox/ngksm/Makefile:48: [NGKSM] CONFIG_UH Enabled
+../drivers/knox/hdm/Makefile:17: [HDM] CONFIG_UH Enabled
+cp: não foi possível obter estado de '../../../system/core/liblog/include/log/perflog.h': Arquivo ou diretório inexistente
+kperfmon_DUMMY=""
+cp: não foi possível obter estado de '../../../system/logging/liblog/include/log/perflog.h': Arquivo ou diretório inexistente
+kperfmon_DUMMY=""
+cp: não foi possível obter estado de '../../system/core/liblog/include/log/perflog.h': Arquivo ou diretório inexistente
+kperfmon_DUMMY=""
+kperfmon_DUMMY=""
+  CC [M]  drivers/kperfmon/kperfmon.o
+(' Source: fipsed_fmp_test.c to be patched: .text fmp_cipher_run ',)
+(' Source: fipsed_fmp_fips_main.c to be patched: .rodata approved ',)
+  CC [M]  drivers/crypto/fmp/fipsed_fmp.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_test.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_main.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_selftest.o
+  CC [M]  drivers/crypto/fmp/fipsed_hmac-sha256.o
+  CC [M]  drivers/crypto/fmp/fipsed_sha256.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_cipher.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_integrity.o
+  CC [M]  drivers/crypto/fmp/fips140_ic_support.o
+  AR [M]  drivers/crypto/fmp/fmp-core.o
+  CC      kernel/kheaders.o
+  AR      kernel/built-in.a
+  CHK     include/generated/autoksyms.h
+  KSYMS   symbols: before=7222, after=24881, changed=17659
+  UPD     include/generated/autoksyms.h
+  GEN     Makefile
+make -f ../drivers/crypto/fmp/Makefile fips_clean
+ Clean FIPS module artefacts .... 
+ Clean FIPS module artefacts completed 
+  CALL    ../scripts/atomic/check-atomics.sh
+  CALL    ../scripts/checksyscalls.sh
+  CHK     include/generated/compile.h
+../security/samsung/defex_lsm/Makefile:91: [DEFEX] Enable Immutable root v2
+../security/samsung/defex_lsm/Makefile:107: [DEFEX] INTEGRITY_ENABLE
+../security/samsung/defex_lsm/Makefile:122: [DEFEX] Multiple rule file MODE.
+../security/samsung/defex_lsm/Makefile:216: [DEFEX] DEBUG_ENABLE
+../security/samsung/defex_lsm/Makefile:221: [DEFEX] DTM mode is permissive
+../security/samsung/defex_lsm/Makefile:263: [DEFEX] Use old src
+../security/samsung/defex_lsm/Makefile:353: [DEFEX] INTEGRITY_ENABLE
+../security/samsung/defex_lsm/Makefile:388: [DEFEX] Multiple rule file MODE.
+../security/samsung/defex_lsm/Makefile:487: [DEFEX] DEBUG_ENABLE
+../security/samsung/defex_lsm/Makefile:540: aviso: sobrescrevendo os comandos para o alvo 'security/samsung/defex_lsm/cert/pubkey_eng.der'
+../security/samsung/defex_lsm/Makefile:291: aviso: ignorando comandos antigos para o alvo 'security/samsung/defex_lsm/cert/pubkey_eng.der' 
+../security/samsung/defex_lsm/Makefile:561: aviso: sobrescrevendo os comandos para o alvo 'security/samsung/defex_lsm/defex_packed_rules.inc'
+../security/samsung/defex_lsm/Makefile:314: aviso: ignorando comandos antigos para o alvo 'security/samsung/defex_lsm/defex_packed_rules.inc' 
+scripts/Makefile.lib:12: 'hostprogs-y' is deprecated. Please use 'hostprogs' instead
+  CHK     kernel/kheaders_data.tar.xz
+  GEN     kernel/kheaders_data.tar.xz
+ FIPS generate ELF object for drivers/crypto/fmp/fmp.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_test.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_main.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_selftest.c
+ FIPS generate ELF object for drivers/crypto/fmp/hmac-sha256.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_cipher.c
+ FIPS generate ELF object for drivers/crypto/fmp/sha256.c
+ FIPS generate ELF object for drivers/crypto/fmp/fmp_fips_integrity.c
+../drivers/knox/ngksm/Makefile:19: [NGKSM] CONFIG_NGKSM Enabled
+../drivers/knox/ngksm/Makefile:25: [NGKSM] CONFIG_NGKPAD Enabled
+../drivers/knox/ngksm/Makefile:40: [NGKSM] TARGET_BUILD_VARIANT 
+../drivers/knox/ngksm/Makefile:48: [NGKSM] CONFIG_UH Enabled
+../drivers/knox/hdm/Makefile:17: [HDM] CONFIG_UH Enabled
+cp: não foi possível obter estado de '../../../system/core/liblog/include/log/perflog.h': Arquivo ou diretório inexistente
+kperfmon_DUMMY=""
+cp: não foi possível obter estado de '../../../system/logging/liblog/include/log/perflog.h': Arquivo ou diretório inexistente
+kperfmon_DUMMY=""
+cp: não foi possível obter estado de '../../system/core/liblog/include/log/perflog.h': Arquivo ou diretório inexistente
+kperfmon_DUMMY=""
+kperfmon_DUMMY=""
+  CC [M]  drivers/kperfmon/kperfmon.o
+(' Source: fipsed_fmp_test.c to be patched: .text fmp_cipher_run ',)
+(' Source: fipsed_fmp_fips_main.c to be patched: .rodata approved ',)
+  CC [M]  drivers/crypto/fmp/fipsed_fmp.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_test.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_main.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_selftest.o
+  CC [M]  drivers/crypto/fmp/fipsed_hmac-sha256.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_cipher.o
+  CC [M]  drivers/crypto/fmp/fipsed_sha256.o
+  CC [M]  drivers/crypto/fmp/fipsed_fmp_fips_integrity.o
+  CC [M]  drivers/crypto/fmp/fips140_ic_support.o
+  AR [M]  drivers/crypto/fmp/fmp-core.o
+  CC      kernel/kheaders.o
+  AR      kernel/built-in.a
+  CHK     include/generated/autoksyms.h
+  GEN     .version
+  CHK     include/generated/compile.h
+  GEN     .tmp_initcalls.lds
+  GEN     .tmp_symversions.lds
+  LTO     vmlinux.o
+  MODPOST vmlinux.symvers
+  MODINFO modules.builtin.modinfo
+  GEN     modules.builtin
+  LD      .tmp_vmlinux.kallsyms1
+  KSYMS   .tmp_vmlinux.kallsyms1.S
+  AS      .tmp_vmlinux.kallsyms1.o
+  LD      .tmp_vmlinux.kallsyms2
+  KSYMS   .tmp_vmlinux.kallsyms2.S
+  AS      .tmp_vmlinux.kallsyms2.o
+  LD      vmlinux
+  SORTTAB vmlinux
+  SYSMAP  System.map
+  FIPS : Generating hmac of crypto and updating vmlinux... 
+/home/pedro/kernel/r11s_updated/scripts/crypto/ELF.py:94: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  self.__re_hexadecimal = "\s*[0-9A-Fa-f]+\s*"
+/home/pedro/kernel/r11s_updated/scripts/crypto/ELF.py:95: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  self.__re_sec_name = "\s*[._a-zA-Z]+\s*"
+/home/pedro/kernel/r11s_updated/scripts/crypto/ELF.py:96: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  self.__re_type = "\s*[A-Z]+\s*"
+/home/pedro/kernel/r11s_updated/scripts/crypto/ELF.py:154: SyntaxWarning: "\[" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\["? A raw string is also an option.
+  secs = re.compile("^.*\[.*\](" + self.__re_sec_name + self.__re_type + self.__re_hexadecimal +
+/home/pedro/kernel/r11s_updated/scripts/crypto/ELF.py:387: SyntaxWarning: "\s" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\s"? A raw string is also an option.
+  rel = re.compile(r"^(" + self.__re_hexadecimal + ")\s*", re.MULTILINE)
+module_name:  crypto
+Used parsers is:  llvm-readelf llvm-nm
+
+SKC file  memneq.o is not found
+
+Number defined symbols in .text and .init.text of SKC object files:  664
+Number defined symbols in .rodata of SKC object files:  105
+
+Number symbols from output ELF in .text and .init.text:  58733
+Number symbols from output ELF in .rodata:  11041
+
+Number symbols included to canister from .text and .init.text:  674
+Number symbols included to canister from .rodata 57
+
+Size canister after removing unnecessary identical symbols in .text and .init.text:  604
+Size canister after removing unnecessary identical symbols in .rodata:  57
+
+GAPs covered bytes len   : 0x4b0 (1.2 K)  
+
+integrity_crypto_addrs:  name: 'integrity_crypto_addrs', type: 'OBJECT', bind: 'GLOBAL', ndx: '3', visibility: 'DEFAULT', address: '0xffffffc0096e0298', size: '0x10000'
+crypto_buildtime_address:  name: 'crypto_buildtime_address', type: 'OBJECT', bind: 'GLOBAL', ndx: '3', visibility: 'DEFAULT', address: '0xffffffc0096f0298', size: '0x8'
+HMAC for "crypto" module is: b'5d770d073086efedfe1f0fc89d4cceb610df464499f728c779339f642cec87b5'
+FIPS integrity procedure has been finished for crypto
+  OBJCOPY arch/arm64/boot/Image
