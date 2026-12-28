@@ -179,6 +179,109 @@ static int ect_parse_dvfs_header(void *address, struct ect_info *info)
 		}
 	}
 
+	/* Migrate ECT DVFS OC: G3D 1450 MHz, CPUCL2 3100 MHz, DSU 2304 MHz */
+	for (i = 0; i < ect_dvfs_header->num_of_domain; ++i) {
+		ect_dvfs_domain = &ect_dvfs_header->domain_list[i];
+
+		if (!ect_dvfs_domain->domain_name)
+			continue;
+
+		if (strcmp(ect_dvfs_domain->domain_name, "G3D") == 0) {
+			int new_num_level = ect_dvfs_domain->num_of_level + 1;
+			int dvfs_value_size = ect_dvfs_domain->num_of_clock;
+			struct ect_dvfs_level *new_list_level;
+			unsigned int *new_list_dvfs_value;
+
+			new_list_level = kzalloc(sizeof(struct ect_dvfs_level) * new_num_level, GFP_KERNEL);
+			if (!new_list_level) {
+				ret = -ENOMEM;
+				goto err_parse_domain;
+			}
+			new_list_level[0].level = 1450000;
+			new_list_level[0].level_en = 0;
+			memcpy(&new_list_level[1], ect_dvfs_domain->list_level,
+			       sizeof(struct ect_dvfs_level) * ect_dvfs_domain->num_of_level);
+
+			new_list_dvfs_value = kzalloc(sizeof(unsigned int) * new_num_level * dvfs_value_size, GFP_KERNEL);
+			if (!new_list_dvfs_value) {
+				kfree(new_list_level);
+				ret = -ENOMEM;
+				goto err_parse_domain;
+			}
+			if (dvfs_value_size > 1)
+				new_list_dvfs_value[1] = 1;
+			memcpy(&new_list_dvfs_value[dvfs_value_size], ect_dvfs_domain->list_dvfs_value,
+			       sizeof(unsigned int) * ect_dvfs_domain->num_of_level * dvfs_value_size);
+
+			ect_dvfs_domain->num_of_level = new_num_level;
+			ect_dvfs_domain->list_level = new_list_level;
+			ect_dvfs_domain->list_dvfs_value = new_list_dvfs_value;
+			if (ect_dvfs_domain->max_frequency < 1450000)
+				ect_dvfs_domain->max_frequency = 1450000;
+
+			pr_info("ECT OC: G3D expanded to %d levels (1450 MHz)\n", new_num_level);
+		} else if (strcmp(ect_dvfs_domain->domain_name, "CPUCL2") == 0) {
+			int new_num_level = ect_dvfs_domain->num_of_level + 1;
+			int dvfs_value_size = ect_dvfs_domain->num_of_clock;
+			struct ect_dvfs_level *new_list_level;
+			unsigned int *new_list_dvfs_value;
+
+			new_list_level = kzalloc(sizeof(struct ect_dvfs_level) * new_num_level, GFP_KERNEL);
+			if (!new_list_level) {
+				ret = -ENOMEM;
+				goto err_parse_domain;
+			}
+			new_list_level[0].level = 3100000;
+			new_list_level[0].level_en = 0;
+			memcpy(&new_list_level[1], ect_dvfs_domain->list_level,
+			       sizeof(struct ect_dvfs_level) * ect_dvfs_domain->num_of_level);
+
+			new_list_dvfs_value = kzalloc(sizeof(unsigned int) * new_num_level * dvfs_value_size, GFP_KERNEL);
+			if (!new_list_dvfs_value) {
+				kfree(new_list_level);
+				ret = -ENOMEM;
+				goto err_parse_domain;
+			}
+			memcpy(&new_list_dvfs_value[dvfs_value_size], ect_dvfs_domain->list_dvfs_value,
+			       sizeof(unsigned int) * ect_dvfs_domain->num_of_level * dvfs_value_size);
+
+			ect_dvfs_domain->num_of_level = new_num_level;
+			ect_dvfs_domain->list_level = new_list_level;
+			ect_dvfs_domain->list_dvfs_value = new_list_dvfs_value;
+			if (ect_dvfs_domain->max_frequency < 3100000)
+				ect_dvfs_domain->max_frequency = 3100000;
+
+			pr_info("ECT OC: CPUCL2 expanded to %d levels (3100 MHz)\n", new_num_level);
+		} else if (strcmp(ect_dvfs_domain->domain_name, "DSU") == 0) {
+			int new_num_level = ect_dvfs_domain->num_of_level + 1;
+			int dvfs_value_size = ect_dvfs_domain->num_of_clock;
+			struct ect_dvfs_level *new_list_level;
+			unsigned int *new_list_dvfs_value;
+
+			new_list_level = kzalloc(sizeof(struct ect_dvfs_level) * new_num_level, GFP_KERNEL);
+			if (new_list_level) {
+				new_list_level[0].level = 2304000;
+				new_list_level[0].level_en = 0;
+				memcpy(&new_list_level[1], ect_dvfs_domain->list_level,
+				       sizeof(struct ect_dvfs_level) * ect_dvfs_domain->num_of_level);
+				ect_dvfs_domain->list_level = new_list_level;
+			}
+
+			new_list_dvfs_value = kzalloc(sizeof(unsigned int) * new_num_level * dvfs_value_size, GFP_KERNEL);
+			if (new_list_dvfs_value) {
+				memcpy(new_list_dvfs_value, ect_dvfs_domain->list_dvfs_value,
+				       sizeof(unsigned int) * ect_dvfs_domain->num_of_level * dvfs_value_size);
+				ect_dvfs_domain->list_dvfs_value = new_list_dvfs_value;
+			}
+
+			ect_dvfs_domain->num_of_level = new_num_level;
+			if (ect_dvfs_domain->max_frequency < 2304000)
+				ect_dvfs_domain->max_frequency = 2304000;
+
+			pr_info("ECT OC: DSU expanded to %d levels (2304 MHz)\n", new_num_level);
+		}
+	}
+
 	info->block_handle = ect_dvfs_header;
 
 	return 0;
@@ -387,6 +490,87 @@ static int ect_parse_voltage_header(void *address, struct ect_info *info)
 						ect_voltage_domain)) {
 			ret = -EINVAL;
 			goto err_parse_voltage_domain;
+		}
+	}
+
+	/* Migrate ECT voltage OC: G3D 1450 MHz, CPUCL2 3100 MHz, DSU 2304 MHz */
+	for (i = 0; i < ect_voltage_header->num_of_domain; ++i) {
+		int target_mhz = 0;
+
+		ect_voltage_domain = &ect_voltage_header->domain_list[i];
+		if (!ect_voltage_domain->domain_name)
+			continue;
+
+		if (strcmp(ect_voltage_domain->domain_name, "G3D") == 0)
+			target_mhz = 1450;
+		else if (strcmp(ect_voltage_domain->domain_name, "CPUCL2") == 0)
+			target_mhz = 3100;
+		else if (strcmp(ect_voltage_domain->domain_name, "DSU") == 0)
+			target_mhz = 2304;
+		else
+			continue;
+
+		if (ect_voltage_domain->num_of_level > 0 &&
+		    ect_voltage_domain->level_list[0] < target_mhz) {
+			int old_num_level = ect_voltage_domain->num_of_level;
+			int new_num_level = old_num_level + 1;
+			unsigned int *new_level_list;
+			int j, k;
+
+			new_level_list = kzalloc(sizeof(unsigned int) * new_num_level, GFP_KERNEL);
+			if (!new_level_list) {
+				ret = -ENOMEM;
+				goto err_parse_voltage_domain;
+			}
+			new_level_list[0] = target_mhz;
+			memcpy(&new_level_list[1], ect_voltage_domain->level_list,
+			       sizeof(unsigned int) * old_num_level);
+			ect_voltage_domain->level_list = new_level_list;
+
+			for (j = 0; j < ect_voltage_domain->num_of_table; ++j) {
+				struct ect_voltage_table *table = &ect_voltage_domain->table_list[j];
+
+				if (table->voltages_step) {
+					unsigned char *new_voltages_step;
+					int num_of_data = ect_voltage_domain->num_of_group * new_num_level;
+
+					new_voltages_step = kzalloc(sizeof(unsigned char) * num_of_data, GFP_KERNEL);
+					if (!new_voltages_step) {
+						ret = -ENOMEM;
+						goto err_parse_voltage_domain;
+					}
+					for (k = 0; k < ect_voltage_domain->num_of_group; ++k) {
+						new_voltages_step[k * new_num_level] =
+							table->voltages_step[k * old_num_level];
+						memcpy(&new_voltages_step[k * new_num_level + 1],
+						       &table->voltages_step[k * old_num_level],
+						       sizeof(unsigned char) * old_num_level);
+					}
+					table->voltages_step = new_voltages_step;
+				}
+
+				if (table->level_en) {
+					int *new_level_en = kzalloc(sizeof(int) * new_num_level, GFP_KERNEL);
+
+					if (!new_level_en) {
+						ret = -ENOMEM;
+						goto err_parse_voltage_domain;
+					}
+					new_level_en[0] = 0;
+					memcpy(&new_level_en[1], table->level_en,
+					       sizeof(int) * old_num_level);
+					table->level_en = new_level_en;
+				}
+
+				if (table->boot_level_idx != -1)
+					table->boot_level_idx++;
+				if (table->resume_level_idx != -1)
+					table->resume_level_idx++;
+			}
+
+			ect_voltage_domain->num_of_level = new_num_level;
+			pr_info("ECT OC: %s voltage expanded to %d levels (%d MHz)\n",
+				ect_voltage_domain->domain_name, new_num_level, target_mhz);
 		}
 	}
 
@@ -913,6 +1097,129 @@ static int ect_parse_gen_param_header(void *address, struct ect_info *info)
 							ect_gen_param_table)) {
 			ret = -EINVAL;
 			goto err_parse_gen_param_table;
+		}
+	}
+
+	/* Migrate ECT gen_param OC: FCPUCL2 3100 MHz, G3D 1450 MHz, DSU 2304 MHz */
+	for (i = 0; i < ect_gen_param_header->num_of_table; ++i) {
+		int j;
+
+		ect_gen_param_table = &ect_gen_param_header->table_list[i];
+		if (!ect_gen_param_table->table_name || !ect_gen_param_table->parameter)
+			continue;
+
+		if (strcmp(ect_gen_param_table->table_name, "FCPUCL2") == 0) {
+			int new_num_row = ect_gen_param_table->num_of_row + 1;
+			int cols = ect_gen_param_table->num_of_col;
+			int32_t *new_parameter = kzalloc(sizeof(int32_t) * new_num_row * cols, GFP_KERNEL);
+
+			if (new_parameter && cols >= 4) {
+				new_parameter[0] = 4;
+				new_parameter[1] = 167;
+				new_parameter[2] = 3100;
+				new_parameter[3] = 3100;
+				memcpy(&new_parameter[cols], ect_gen_param_table->parameter,
+				       sizeof(int32_t) * ect_gen_param_table->num_of_row * cols);
+				ect_gen_param_table->num_of_row = new_num_row;
+				ect_gen_param_table->parameter = new_parameter;
+				pr_info("ECT OC: FCPUCL2 expanded to %d rows (3100 MHz)\n", new_num_row);
+			} else {
+				kfree(new_parameter);
+			}
+		} else if (strcmp(ect_gen_param_table->table_name, "MG3D") == 0 ||
+			   strcmp(ect_gen_param_table->table_name, "VG3D") == 0) {
+			int total = ect_gen_param_table->num_of_row * ect_gen_param_table->num_of_col;
+			int replaced = 0;
+
+			for (j = 0; j < total; j++) {
+				if (ect_gen_param_table->parameter[j] == 1306) {
+					ect_gen_param_table->parameter[j] = 1450;
+					replaced++;
+				}
+			}
+			pr_info("ECT OC: %s replaced %d entries (1306 -> 1450 MHz)\n",
+				ect_gen_param_table->table_name, replaced);
+		} else if (strcmp(ect_gen_param_table->table_name, "FG3D") == 0) {
+			int new_num_row = ect_gen_param_table->num_of_row + 1;
+			int cols = ect_gen_param_table->num_of_col;
+			int32_t *new_parameter = kzalloc(sizeof(int32_t) * new_num_row * cols, GFP_KERNEL);
+
+			if (new_parameter && cols >= 3) {
+				new_parameter[0] = 1450;
+				new_parameter[1] = 1450;
+				new_parameter[2] = 400;
+				memcpy(&new_parameter[cols], ect_gen_param_table->parameter,
+				       sizeof(int32_t) * ect_gen_param_table->num_of_row * cols);
+				ect_gen_param_table->num_of_row = new_num_row;
+				ect_gen_param_table->parameter = new_parameter;
+				pr_info("ECT OC: FG3D expanded to %d rows (1450 MHz)\n", new_num_row);
+			} else {
+				kfree(new_parameter);
+			}
+		} else if (strcmp(ect_gen_param_table->table_name, "MDSU") == 0) {
+			int total = ect_gen_param_table->num_of_row * ect_gen_param_table->num_of_col;
+			int32_t *new_parameter = kmalloc(sizeof(int32_t) * total, GFP_KERNEL);
+
+			if (new_parameter) {
+				memcpy(new_parameter, ect_gen_param_table->parameter,
+				       sizeof(int32_t) * total);
+				for (j = 0; j < ect_gen_param_table->num_of_row; j++) {
+					int base = j * ect_gen_param_table->num_of_col;
+
+					if (base + 3 < total && new_parameter[base + 3] == 1824) {
+						if (j >= 6 && j <= 8)
+							new_parameter[base + 3] = 2016;
+						else if (j >= 9 && j <= 10)
+							new_parameter[base + 3] = 2304;
+					}
+				}
+				ect_gen_param_table->parameter = new_parameter;
+				pr_info("ECT OC: MDSU updated to 2016/2304 MHz\n");
+			}
+		} else if (strcmp(ect_gen_param_table->table_name, "VDSU") == 0) {
+			int new_num_row = ect_gen_param_table->num_of_row + 1;
+			int cols = ect_gen_param_table->num_of_col;
+			int32_t *new_parameter = kzalloc(sizeof(int32_t) * new_num_row * cols, GFP_KERNEL);
+			int32_t new_row[] = {0, 2304, 1440, 1056, 266, 1112500, 837500, 731250, 600000};
+
+			if (new_parameter && cols <= (int)ARRAY_SIZE(new_row) && ect_gen_param_table->num_of_row >= 2) {
+				memcpy(&new_parameter[0], new_row, sizeof(int32_t) * cols);
+				memcpy(&new_parameter[cols], new_row, sizeof(int32_t) * cols);
+				memcpy(&new_parameter[cols * 2], new_row, sizeof(int32_t) * cols);
+				for (j = 2; j < ect_gen_param_table->num_of_row; j++) {
+					memcpy(&new_parameter[cols * (j + 1)],
+					       &ect_gen_param_table->parameter[cols * j],
+					       sizeof(int32_t) * cols);
+				}
+				ect_gen_param_table->parameter = new_parameter;
+				ect_gen_param_table->num_of_row = new_num_row;
+				pr_info("ECT OC: VDSU expanded to %d rows (2304 MHz)\n", new_num_row);
+			} else {
+				kfree(new_parameter);
+			}
+		} else if (strcmp(ect_gen_param_table->table_name, "FDSU") == 0) {
+			int cols = ect_gen_param_table->num_of_col;
+			int total = ect_gen_param_table->num_of_row * cols;
+			int32_t *new_parameter = kmalloc(sizeof(int32_t) * total, GFP_KERNEL);
+
+			if (new_parameter) {
+				memcpy(new_parameter, ect_gen_param_table->parameter,
+				       sizeof(int32_t) * total);
+				if (ect_gen_param_table->num_of_row >= 2) {
+					for (j = 0; j < cols; j++) {
+						if (new_parameter[cols + j] == 2208)
+							new_parameter[cols + j] = 2304;
+					}
+				}
+				if (ect_gen_param_table->num_of_row >= 3) {
+					for (j = 0; j < cols; j++) {
+						if (new_parameter[cols * 2 + j] == 2112)
+							new_parameter[cols * 2 + j] = 2304;
+					}
+				}
+				ect_gen_param_table->parameter = new_parameter;
+				pr_info("ECT OC: FDSU updated to 2304 MHz\n");
+			}
 		}
 	}
 
