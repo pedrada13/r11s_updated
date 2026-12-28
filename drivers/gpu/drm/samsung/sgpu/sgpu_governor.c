@@ -27,9 +27,9 @@
 #endif /*CONFIG_GPU_THERMAL */
 #endif /* CONFIG_DRM_SGPU_EXYNOS */
 
-static char *gpu_dvfs_min_threshold = "0 303000:60 404000:65 711000:78";
-static char *gpu_dvfs_max_threshold = "75 303000:80 404000:85 605000:90 711000:95";
-static char *gpu_dvfs_downstay_time = "32 500000:64 605000:96 903000:160";
+static char *gpu_dvfs_min_threshold = "0 303000:60 404000:65 1306000:78 1450000:80";
+static char *gpu_dvfs_max_threshold = "75 303000:80 404000:85 605000:90 1306000:95 1450000:98";
+static char *gpu_dvfs_downstay_time = "32 500000:64 605000:96 1450000:160";
 
 /* get frequency and delay time data from string */
 unsigned int *sgpu_get_array_data(struct devfreq_dev_profile *dp, const char *buf)
@@ -865,19 +865,19 @@ int sgpu_governor_change(struct devfreq *df, char *str_governor)
 #define DEFAULT_GOVERNOR			SGPU_DVFS_GOVERNOR_CONSERVATIVE
 #define DEFAULT_POLLING_MS			32
 #define DEFAULT_VALID_TIME			32
-#define DEFAULT_INITIAL_FREQ			26000
-#define DEFAULT_HIGHSPEED_FREQ			500000
+#define DEFAULT_INITIAL_FREQ			80000
+#define DEFAULT_HIGHSPEED_FREQ			1450000
 #define DEFAULT_HIGHSPEED_LOAD			99
 #define DEFAULT_HIGHSPEED_DELAY			0
 #define DEFAULT_POWER_RATIO			50
-#define DEFAULT_CL_BOOST_FREQ			1210000
+#define DEFAULT_CL_BOOST_FREQ			1450000
 #define DEFAULT_LOCAL_MINLOCK_FREQ		404000
 #define DEFAULT_LOCAL_MINLOCK_UTIL		0
 #define DEFAULT_LOCAL_MINLOCK_TEMP		65
 #define DEFAULT_FINE_GRAINED_LOW_FREQ		0
-#define DEFAULT_FINE_GRAINED_HIGH_FREQ		1210000
+#define DEFAULT_FINE_GRAINED_HIGH_FREQ		1450000
 #define DEFAULT_FINE_GRAINED_STEP_UNIT		1
-#define DEFAULT_MINLOCK_LIMIT_FREQ		1306000
+#define DEFAULT_MINLOCK_LIMIT_FREQ		80000
 
 int sgpu_governor_init(struct device *dev, struct devfreq_dev_profile *dp,
 		       struct sgpu_governor_data **governor_data)
@@ -976,8 +976,8 @@ int sgpu_governor_init(struct device *dev, struct devfreq_dev_profile *dp,
 
 	cal_table_size = cal_dfs_get_rate_asv_table(adev->cal_id, g3d_rate_volt);
 	dp->initial_freq = cal_dfs_get_boot_freq(adev->cal_id);
-	cal_maxfreq = cal_dfs_get_max_freq(adev->cal_id);
-	cal_minfreq = cal_dfs_get_min_freq(adev->cal_id);
+	cal_maxfreq = 1450000;
+	cal_minfreq = 80000;
 
 	ret = of_property_read_u32(dev->of_node, "compute_weight",
 				   &data->compute_weight);

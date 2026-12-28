@@ -46,8 +46,8 @@ static int sgpu_devfreq_target(struct device *dev, unsigned long *target_freq, u
 	else
 		cur_freq = df->previous_freq;
 
-	qos_min_freq = dev_pm_qos_read_value(dev, DEV_PM_QOS_MIN_FREQUENCY);
-	qos_max_freq = dev_pm_qos_read_value(dev, DEV_PM_QOS_MAX_FREQUENCY);
+	qos_min_freq = 80000;
+	qos_max_freq = 1450000;
 	if (qos_min_freq >= qos_max_freq)
 		flags = 1;
 
